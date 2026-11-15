@@ -1,1 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afia Anjum Borsha | Applied ML Researcher | Specializing in Secure & Trustworthy AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f0ff;
+  --bg2:#ede6ff;
+  --bg3:#e6dcff;
+  --card:#ffffff;
+  --card2:#faf7ff;
+  --border:rgba(120,60,220,0.12);
+  --border-h:rgba(120,60,220,0.35);
+  --p:#6d28d9;
+  --p2:#7c3aed;
+  --p3:#8b5cf6;
+  --p4:#a78bfa;
+  --p5:#c4b5fd;
+  --acc:#5b21b6;
+  --dark:#1e1b4b;
+  --dark2:#312e81;
+  --text:#1e1b4b;
+  --text-m:#4c1d95;
+  --text-s:#6d28d9;
+  --text-muted:#64748b;
+  --text-light:#94a3b8;
+  --gold:#7c3aed;
+  --gold2:#a78bfa;
+  --coral:#db2777;
+  --teal:#0891b2;
+  --green:#059669;
+  --red:#dc2626;
+  --mono:'JetBrains Mono',monospace;
+  --display:'Playfair Display',serif;
+  --body:'Outfit',sans-serif;
+  --ease-out:cubic-bezier(0.22,1,0.36,1);
+  --ease-in-out:cubic-bezier(0.65,0,0.35,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--p3);border-radius:3px}
 
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:128px}
+.blob{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;will-change:transform;opacity:0.6}
+.b1{width:600px;height:600px;background:radial-gradient(circle,rgba(139,92,246,0.22),transparent 70%);top:-200px;left:-200px}
+.b2{width:450px;height:450px;background:radial-gradient(circle,rgba(196,181,253,0.25),transparent 70%);bottom:5%;right:-150px}
+.b3{width:350px;height:350px;background:radial-gradient(circle,rgba(167,139,250,0.18),transparent 70%);top:45%;left:45%}
+
+nav{position:fixed;top:0;width:100%;z-index:1000;transition:all 0.4s var(--ease-out)}
+nav.scrolled{background:rgba(245,240,255,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);box-shadow:0 2px 24px rgba(109,40,217,0.07)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 2rem}
+.logo{font-family:var(--display);font-size:1.25rem;font-weight:800;color:var(--dark);letter-spacing:1px}
+.logo span{color:var(--p)}
+.menu-toggle{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:9px;border:1.5px solid var(--border);border-radius:8px;background:transparent;transition:all 0.25s}
+.menu-toggle:hover{border-color:var(--p3);background:rgba(139,92,246,0.06)}
+.menu-toggle span{width:20px;height:1.5px;background:var(--p2);transition:all 0.35s var(--ease-out);border-radius:2px;display:block}
+.menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(4.8px,4.8px)}
+.menu-toggle.active span:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(4.8px,-4.8px)}
+.nav-drawer{position:fixed;top:62px;right:-100%;width:260px;height:calc(100vh - 62px);background:rgba(250,247,255,0.98);backdrop-filter:blur(28px);border-left:1.5px solid var(--border);display:flex;flex-direction:column;padding:2.5rem 1.8rem;gap:0.3rem;transition:right 0.4s var(--ease-out);z-index:999}
+.nav-drawer.open{right:0}
+.nav-drawer a{font-family:var(--mono);font-size:0.65rem;color:var(--text-m);text-decoration:none;padding:0.7rem 0.9rem;border-radius:8px;letter-spacing:1.5px;text-transform:uppercase;transition:all 0.25s;border:1.5px solid transparent;display:flex;align-items:center;gap:0.6rem}
+.nav-drawer a:hover{color:var(--dark);border-color:var(--border-h);background:rgba(139,92,246,0.07)}
+
+#entrance{position:fixed;inset:0;z-index:9998;background:var(--dark);display:flex;align-items:center;justify-content:center;transition:opacity 1s var(--ease-in-out)}
+#entrance.hide{opacity:0;pointer-events:none}
+.e-ring{width:90px;height:90px;border-radius:50%;border:1px solid rgba(196,181,253,0.5);position:absolute;animation:e-expand 2.8s var(--ease-out) infinite}
+.e-ring:nth-child(2){animation-delay:0.93s}
+.e-ring:nth-child(3){animation-delay:1.86s}
+@keyframes e-expand{0%{width:80px;height:80px;opacity:0.8}100%{width:300px;height:300px;opacity:0}}
+.e-inner{text-align:center;position:relative;z-index:2}
+.e-name{font-family:var(--display);font-size:clamp(2rem,8vw,4.5rem);font-weight:800;color:#fff;letter-spacing:4px;animation:e-up 0.9s var(--ease-out) 0.3s both}
+.e-sub{font-family:var(--mono);font-size:0.65rem;color:var(--p4);letter-spacing:4px;text-transform:uppercase;margin-top:0.7rem;animation:e-up 0.9s var(--ease-out) 0.7s both}
+.e-line{width:0;height:1px;margin:1.6rem auto;background:linear-gradient(90deg,transparent,var(--p4),transparent);animation:e-bar 1.4s var(--ease-out) 1.1s forwards}
+@keyframes e-bar{to{width:200px}}
+@keyframes e-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+section{position:relative;z-index:3;max-width:1200px;margin:0 auto;padding:6rem 2rem}
+.lbl{font-family:var(--mono);font-size:0.6rem;color:var(--p);letter-spacing:4px;text-transform:uppercase;margin-bottom:0.8rem;opacity:0.9;display:flex;align-items:center;gap:0.6rem}
+.lbl::before{content:'';width:18px;height:1.5px;background:var(--p)}
+.stitle{font-family:var(--display);font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;color:var(--dark);line-height:1.05;margin-bottom:3rem;letter-spacing:-0.5px}
+.stitle .ap{color:var(--p2)}
+.stitle .ag{color:var(--coral)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(109,40,217,0.18),transparent);margin:0 2rem;position:relative;z-index:3}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s var(--ease-out),transform 0.8s var(--ease-out)}
+.reveal.d1{transition-delay:0.1s}.reveal.d2{transition-delay:0.2s}.reveal.d3{transition-delay:0.3s}.reveal.d4{transition-delay:0.4s}
+.reveal.vis{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity 0.8s var(--ease-out),transform 0.8s var(--ease-out)}
+.reveal-left.vis{opacity:1;transform:translateX(0)}
+
+.scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--p),var(--p4),var(--coral));z-index:1001;transform-origin:left}
+.section-indicator{position:fixed;right:2rem;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:0.7rem}
+.sec-dot{width:6px;height:6px;border-radius:50%;background:var(--p5);transition:all 0.3s var(--ease-out);cursor:pointer;position:relative}
+.sec-dot::before{content:attr(data-label);position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:0.57rem;color:var(--text-muted);letter-spacing:1px;white-space:nowrap;opacity:0;transition:opacity 0.2s;text-transform:uppercase}
+.sec-dot:hover::before,.sec-dot.active::before{opacity:1}
+.sec-dot.active{background:var(--p);box-shadow:0 0 8px rgba(109,40,217,0.5);width:8px;height:8px}
+
+#home{min-height:100vh;display:flex;align-items:center;padding-top:80px;max-width:none;position:relative;z-index:3}
+.hero-inner{max-width:1200px;margin:0 auto;padding:0 2rem;width:100%;display:grid;grid-template-columns:1.15fr 0.85fr;gap:5rem;align-items:center}
+.h-tag{display:inline-flex;align-items:center;gap:0.6rem;font-family:var(--mono);font-size:0.6rem;color:var(--p2);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.8rem;padding:0.4rem 1.1rem;border:1.5px solid rgba(139,92,246,0.3);border-radius:30px;background:rgba(139,92,246,0.06)}
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--p);animation:p-pulse 2s infinite}
+@keyframes p-pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(109,40,217,0.5)}60%{opacity:0.5;box-shadow:0 0 0 8px rgba(109,40,217,0)}}
+.h-name{font-family:var(--display);font-size:clamp(2.6rem,5.5vw,5rem);font-weight:800;line-height:0.95;color:var(--dark);margin-bottom:1.2rem;letter-spacing:-2px}
+.h-name span{display:block;color:var(--p2);font-style:italic;letter-spacing:-1px;margin-top:0.1rem;font-size:clamp(1.6rem,3.5vw,3rem)}
+.h-role{font-family:var(--mono);font-size:0.78rem;color:var(--p);margin-bottom:1.8rem;letter-spacing:1.5px;padding-left:1rem;border-left:2.5px solid var(--p);font-weight:700;text-transform:uppercase}
+.h-bio{color:#374151;font-size:1rem;line-height:1.9;max-width:480px;margin-bottom:2.2rem;font-weight:400}
+.h-bio strong{color:var(--dark);font-weight:600}
+.h-cta{display:inline-flex;align-items:center;gap:0.6rem;padding:0.9rem 2rem;background:var(--p2);color:#fff;font-family:var(--mono);font-size:0.68rem;font-weight:700;letter-spacing:2px;text-decoration:none;border-radius:10px;transition:all 0.3s var(--ease-out);text-transform:uppercase;box-shadow:0 4px 20px rgba(109,40,217,0.3)}
+.h-cta:hover{background:var(--acc);transform:translateY(-3px);box-shadow:0 12px 36px rgba(109,40,217,0.4)}
+.h-cta-ghost{display:inline-flex;align-items:center;gap:0.6rem;padding:0.9rem 2rem;border:1.5px solid rgba(109,40,217,0.4);color:var(--p2);font-family:var(--mono);font-size:0.68rem;font-weight:700;letter-spacing:2px;text-decoration:none;border-radius:10px;transition:all 0.3s var(--ease-out);text-transform:uppercase;margin-left:0.8rem}
+.h-cta-ghost:hover{background:rgba(139,92,246,0.08);transform:translateY(-3px);color:var(--dark)}
+.h-links{display:flex;gap:1.5rem;margin-top:1.8rem;flex-wrap:wrap;align-items:center}
+.h-link{font-family:var(--mono);font-size:0.63rem;color:var(--text-m);text-decoration:none;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s;position:relative}
+.h-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--p);transition:width 0.3s var(--ease-out)}
+.h-link:hover{color:var(--dark)}
+.h-link:hover::after{width:100%}
+.h-img-wrap{position:relative;display:flex;justify-content:center}
+.h-img-frame{position:relative;width:320px;height:400px;border:1.5px solid rgba(139,92,246,0.25);border-radius:12px;overflow:hidden;transition:box-shadow 0.3s ease;background:var(--bg3)}
+.h-img-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(196,181,253,0.25) 100%);z-index:1;pointer-events:none}
+.h-img-frame img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;filter:brightness(1.02) saturate(1.05)}
+.h-img-frame:hover{box-shadow:0 20px 60px rgba(109,40,217,0.2)}
+.corner{position:absolute;width:16px;height:16px;border-color:var(--p3);border-style:solid;z-index:6}
+.tl{top:-1px;left:-1px;border-width:2px 0 0 2px;border-radius:4px 0 0 0}
+.tr{top:-1px;right:-1px;border-width:2px 2px 0 0;border-radius:0 4px 0 0}
+.bl{bottom:-1px;left:-1px;border-width:0 0 2px 2px;border-radius:0 0 0 4px}
+.br{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-radius:0 0 4px 0}
+.h-badge{position:absolute;bottom:-14px;left:-18px;z-index:3;background:var(--dark);border:1.5px solid rgba(139,92,246,0.4);border-radius:10px;padding:0.85rem 1.2rem;box-shadow:0 8px 32px rgba(30,27,75,0.25)}
+.h-badge .n{font-family:var(--display);font-size:1.6rem;font-weight:800;color:var(--p4);line-height:1}
+.h-badge .l{font-family:var(--mono);font-size:0.55rem;color:rgba(196,181,253,0.8);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.stat-row{display:flex;gap:2.5rem;margin-top:2rem;padding-top:2rem;border-top:1.5px solid rgba(109,40,217,0.12);flex-wrap:wrap}
+.stat .n{font-family:var(--display);font-size:1.8rem;font-weight:800;color:var(--p2)}
+.stat .l{font-family:var(--mono);font-size:0.57rem;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+
+.mqwrap{overflow:hidden;padding:1.4rem 0;border-top:1.5px solid rgba(109,40,217,0.1);border-bottom:1.5px solid rgba(109,40,217,0.1);margin:2rem 0;white-space:nowrap;position:relative;z-index:3;background:rgba(139,92,246,0.03)}
+.mqwrap::before,.mqwrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.mqwrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.mqwrap::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.mqtrack{display:inline-flex;gap:3rem;animation:mq 35s linear infinite}
+.mqtrack:hover{animation-play-state:paused}
+.mqtrack span{font-family:var(--mono);font-size:0.65rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(109,40,217,0.25);flex-shrink:0}
+.mqtrack span.hi{color:var(--p2);opacity:0.9}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.4rem}
+.pcard{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:2rem;transition:all 0.4s var(--ease-out);position:relative;overflow:hidden}
+.pcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,92,246,0.04),transparent 60%);opacity:0;transition:opacity 0.4s;pointer-events:none;z-index:0}
+.pcard::after{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--p),var(--p4));transform:scaleX(0);transform-origin:left;transition:transform 0.5s var(--ease-out);pointer-events:none;z-index:0}
+.pcard:hover::before{opacity:1}
+.pcard:hover::after{transform:scaleX(1)}
+.pcard:hover{border-color:rgba(139,92,246,0.3);transform:translateY(-6px);box-shadow:0 24px 48px rgba(109,40,217,0.12);background:var(--card2)}
+.pcard > *{position:relative;z-index:1}
+.pbadge{display:inline-flex;align-items:center;gap:0.45rem;margin-bottom:1.1rem;font-family:var(--mono);font-size:0.56rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.28rem 0.75rem;border-radius:4px}
+.b-pub{background:rgba(139,92,246,0.08);color:#6d28d9;border:1px solid rgba(139,92,246,0.2)}
+.b-sec{background:rgba(220,38,38,0.06);color:#b91c1c;border:1px solid rgba(220,38,38,0.2)}
+.b-ai{background:rgba(8,145,178,0.06);color:#0e7490;border:1px solid rgba(8,145,178,0.2)}
+.b-data{background:rgba(5,150,105,0.07);color:#047857;border:1px solid rgba(5,150,105,0.2)}
+.b-auto{background:rgba(180,83,9,0.06);color:#92400e;border:1px solid rgba(180,83,9,0.18)}
+.b-thesis{background:rgba(219,39,119,0.07);color:#9d174d;border:1px solid rgba(219,39,119,0.2)}
+.bdot{width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block;animation:p-pulse 2s infinite}
+.pico{width:40px;height:40px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;transition:all 0.3s}
+.pcard:hover .pico{border-color:rgba(139,92,246,0.25);background:rgba(139,92,246,0.07)}
+.pico svg{width:18px;height:18px}
+.pcard h3{font-family:var(--display);font-size:1.2rem;font-weight:700;color:var(--dark);margin-bottom:0.5rem}
+.pcard p{color:#374151;font-size:0.9rem;line-height:1.8;margin-bottom:1.4rem;font-weight:400}
+.ptags{display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1.2rem}
+.ptag{font-family:var(--mono);font-size:0.55rem;color:var(--p2);padding:0.22rem 0.6rem;border:1px solid rgba(109,40,217,0.15);border-radius:4px;background:rgba(109,40,217,0.04);letter-spacing:0.5px}
+.plink{display:inline-flex;align-items:center;gap:0.55rem;font-family:var(--mono);font-size:0.63rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;padding:0.55rem 1.15rem;border-radius:8px;border:1.5px solid rgba(109,40,217,0.45);color:var(--p2);background:rgba(109,40,217,0.06);transition:all 0.28s var(--ease-out);position:relative;z-index:2;cursor:pointer}
+.plink .arrow{transition:transform 0.28s var(--ease-out);font-size:0.75rem}
+.plink:hover{color:#fff;background:var(--p2);border-color:var(--p2);box-shadow:0 6px 20px rgba(109,40,217,0.3);transform:translateY(-2px)}
+.plink:hover .arrow{transform:translate(3px,-3px)}
+.plink-red{color:#b91c1c;border-color:rgba(185,28,28,0.4);background:rgba(185,28,28,0.05)}
+.plink-red:hover{color:#fff;background:#b91c1c;border-color:#b91c1c;box-shadow:0 6px 20px rgba(185,28,28,0.3)}
+.plink-teal{color:#0e7490;border-color:rgba(14,116,144,0.4);background:rgba(14,116,144,0.05)}
+.plink-teal:hover{color:#fff;background:#0e7490;border-color:#0e7490;box-shadow:0 6px 20px rgba(14,116,144,0.3)}
+.plink-green{color:#047857;border-color:rgba(4,120,87,0.4);background:rgba(4,120,87,0.05)}
+.plink-green:hover{color:#fff;background:#047857;border-color:#047857;box-shadow:0 6px 20px rgba(4,120,87,0.3)}
+.plink-pink{color:#9d174d;border-color:rgba(157,23,77,0.4);background:rgba(157,23,77,0.05)}
+.plink-pink:hover{color:#fff;background:#9d174d;border-color:#9d174d;box-shadow:0 6px 20px rgba(157,23,77,0.3)}
+.plink-gap{margin-left:0.5rem}
+.plinks-row{display:flex;flex-wrap:wrap;gap:0.5rem}
+
+.pub-card{background:linear-gradient(135deg,rgba(109,40,217,0.06),rgba(196,181,253,0.08));border:1.5px solid rgba(109,40,217,0.2);border-radius:12px;padding:2rem 2.2rem;margin-bottom:2rem;position:relative;overflow:hidden}
+.pub-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--p2),var(--p4));pointer-events:none}
+.pub-venue{font-family:var(--mono);font-size:0.57rem;color:var(--p2);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;gap:0.6rem}
+.pub-venue::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--p);box-shadow:0 0 8px rgba(109,40,217,0.5)}
+.pub-title{font-family:var(--display);font-size:1.15rem;font-weight:700;color:var(--dark);margin-bottom:0.9rem;line-height:1.35}
+.pub-desc{color:#374151;font-size:0.88rem;line-height:1.8;font-weight:400;margin-bottom:1.2rem}
+.pub-metrics{display:flex;gap:2rem;flex-wrap:wrap}
+.pub-m .mv{font-family:var(--display);font-size:1.3rem;font-weight:700;color:var(--p2)}
+.pub-m .ml{font-family:var(--mono);font-size:0.55rem;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+
+.thesis-card{background:linear-gradient(135deg,rgba(219,39,119,0.05),rgba(139,92,246,0.05));border:1.5px solid rgba(219,39,119,0.18);border-radius:12px;padding:2rem 2.2rem;margin-bottom:1.4rem;position:relative;overflow:hidden}
+.thesis-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--coral),var(--p4));pointer-events:none}
+.thesis-venue{font-family:var(--mono);font-size:0.57rem;color:var(--coral);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;gap:0.6rem}
+.thesis-venue::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 8px rgba(219,39,119,0.5)}
+.thesis-title{font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:0.8rem;line-height:1.3}
+.thesis-desc{color:#374151;font-size:0.87rem;line-height:1.8;font-weight:400;margin-bottom:1rem}
+.thesis-metrics{display:flex;gap:1.8rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.thesis-m .mv{font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--coral)}
+.thesis-m .ml{font-family:var(--mono);font-size:0.54rem;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px}
+
+.aqi-card{background:linear-gradient(135deg,rgba(8,145,178,0.05),rgba(5,150,105,0.04));border:1.5px solid rgba(8,145,178,0.18);border-radius:12px;padding:2rem 2.2rem;position:relative;overflow:hidden}
+.aqi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--teal),var(--green));pointer-events:none}
+.aqi-venue{font-family:var(--mono);font-size:0.57rem;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;gap:0.6rem}
+.aqi-venue::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px rgba(8,145,178,0.5)}
+.aqi-title{font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:0.8rem;line-height:1.3}
+.aqi-desc{color:#374151;font-size:0.87rem;line-height:1.8;font-weight:400;margin-bottom:1rem}
+.aqi-files{display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1.2rem}
+.aqi-file{display:flex;align-items:flex-start;gap:0.6rem;font-size:0.84rem;color:#374151}
+.aqi-file-icon{font-family:var(--mono);font-size:0.6rem;color:var(--teal);background:rgba(8,145,178,0.08);border:1px solid rgba(8,145,178,0.2);border-radius:4px;padding:0.15rem 0.45rem;flex-shrink:0;margin-top:2px;letter-spacing:0.5px}
+.aqi-note{font-family:var(--mono);font-size:0.62rem;color:var(--p2);background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.15);border-radius:6px;padding:0.6rem 0.9rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
+.aqi-note::before{content:'⚗';font-size:0.75rem}
+
+.edu-list{display:flex;flex-direction:column;gap:1.2rem;padding-left:2.2rem;position:relative}
+.edu-list::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1.5px;background:linear-gradient(to bottom,var(--p),rgba(109,40,217,0.05))}
+.ecard{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:1.5rem 1.8rem;transition:all 0.35s var(--ease-out);position:relative}
+.ecard::before{content:'';position:absolute;left:-2.3rem;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:var(--p);box-shadow:0 0 10px rgba(109,40,217,0.5)}
+.ecard:hover{border-color:rgba(139,92,246,0.3);transform:translateX(6px);background:var(--card2);box-shadow:0 8px 24px rgba(109,40,217,0.08)}
+.etag{font-family:var(--mono);font-size:0.57rem;color:var(--p);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.4rem;opacity:0.9}
+.ecard h3{font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:0.25rem}
+.ecard p{font-size:0.88rem;color:#374151;font-weight:400}
+.ecard .cert{font-family:var(--mono);font-size:0.6rem;color:var(--green);margin-top:0.5rem;display:flex;align-items:center;gap:0.4rem}
+.ecard .cert::before{content:'★';font-size:0.55rem}
+
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.sclbl{font-family:var(--mono);font-size:0.58rem;color:var(--p2);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.8rem;padding-bottom:0.65rem;border-bottom:1.5px solid rgba(109,40,217,0.12);display:flex;align-items:center;gap:0.6rem}
+.sclbl::before{content:'';width:12px;height:1.5px;background:var(--p)}
+.srow{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.slbl{font-family:var(--body);font-size:0.85rem;color:var(--dark);width:200px;flex-shrink:0;font-weight:500}
+.sbar{flex:1;height:3px;background:rgba(109,40,217,0.1);border-radius:3px;overflow:hidden}
+.sfill{height:100%;background:linear-gradient(90deg,var(--p2),var(--p4));border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease-out)}
+.sfill.go{transform:scaleX(1)}
+.spct{font-family:var(--mono);font-size:0.6rem;color:var(--p2);width:32px;text-align:right;font-weight:700}
+.stags{display:flex;flex-wrap:wrap;gap:0.55rem}
+.stag{font-family:var(--mono);font-size:0.62rem;color:var(--p2);padding:0.35rem 0.85rem;border:1.5px solid rgba(109,40,217,0.15);border-radius:5px;background:var(--card);transition:all 0.25s;letter-spacing:0.5px;font-weight:500}
+.stag:hover{color:var(--dark);border-color:rgba(109,40,217,0.4);background:rgba(109,40,217,0.06);transform:translateY(-1px)}
+
+.award-list{display:flex;flex-direction:column;gap:1rem}
+.award-card{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:1.5rem 1.8rem;transition:all 0.35s var(--ease-out);display:flex;gap:1.2rem;align-items:flex-start}
+.award-card:hover{border-color:rgba(139,92,246,0.3);transform:translateX(6px);background:var(--card2);box-shadow:0 8px 24px rgba(109,40,217,0.08)}
+.award-ico{width:38px;height:38px;border-radius:8px;background:rgba(109,40,217,0.08);border:1.5px solid rgba(109,40,217,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
+.award-title{font-family:var(--display);font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:0.25rem}
+.award-date{font-family:var(--mono);font-size:0.57rem;color:var(--p);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.4rem}
+.award-desc{font-size:0.85rem;color:#374151;font-weight:400;line-height:1.7}
+
+.cwrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.citem{display:flex;align-items:center;gap:1.1rem;padding:1.1rem 1.5rem;border:1.5px solid var(--border);border-radius:10px;background:var(--card);text-decoration:none;transition:all 0.3s var(--ease-out);margin-bottom:0.8rem}
+.citem:hover{border-color:rgba(139,92,246,0.3);transform:translateX(6px);background:var(--card2);box-shadow:0 8px 24px rgba(109,40,217,0.08)}
+.cico{color:var(--p3);flex-shrink:0}
+.cico svg{width:16px;height:16px;display:block}
+.ctxt{font-family:var(--body);font-size:0.88rem;color:var(--dark);font-weight:500}
+.srow-s{display:flex;gap:0.7rem;margin-top:1.5rem;flex-wrap:wrap}
+.sbtn{width:46px;height:46px;border:1.5px solid var(--border);border-radius:8px;background:var(--card);display:flex;align-items:center;justify-content:center;transition:all 0.3s var(--ease-out);text-decoration:none;cursor:pointer}
+.sbtn:hover{border-color:rgba(139,92,246,0.35);background:rgba(109,40,217,0.07);transform:translateY(-4px);box-shadow:0 10px 24px rgba(109,40,217,0.15)}
+.sbtn svg{width:18px;height:18px;fill:var(--text-muted);transition:fill 0.25s}
+.sbtn:hover svg{fill:var(--p2)}
+
+.acard{background:var(--dark);border:1.5px solid rgba(139,92,246,0.35);border-radius:12px;padding:2rem;position:relative;overflow:hidden}
+.acard::before{content:'';position:absolute;top:0;right:0;width:120px;height:120px;background:radial-gradient(circle,rgba(139,92,246,0.2),transparent 70%);pointer-events:none}
+.adot{width:8px;height:8px;border-radius:50%;background:var(--p4);box-shadow:0 0 10px rgba(167,139,250,0.6);animation:p-pulse 2s infinite;flex-shrink:0}
+.arow{display:flex;align-items:center;gap:0.9rem;margin-bottom:1rem}
+.atxt{font-family:var(--body);font-size:0.9rem;color:#e9d5ff;font-weight:500}
+.adiv{height:1px;background:rgba(139,92,246,0.2);margin:1.5rem 0}
+.asub{font-family:var(--mono);font-size:0.57rem;color:rgba(196,181,253,0.6);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem}
+.aval{font-family:var(--display);font-size:1.4rem;font-weight:700;color:var(--p4)}
+
+footer{border-top:1.5px solid rgba(109,40,217,0.12);padding:2rem;text-align:center;position:relative;z-index:3;background:var(--bg2)}
+footer p{font-family:var(--mono);font-size:0.62rem;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:3rem}
+  .h-img-wrap{order:-1}
+  .h-img-frame{width:240px;height:300px}
+  .h-badge{left:0;bottom:-14px}
+  .h-bio{margin:0 auto 2rem}
+  .h-links{justify-content:center}
+  .sw{grid-template-columns:1fr;gap:2.5rem}
+  .cwrap{grid-template-columns:1fr}
+  .stat-row{gap:1.5rem}
+  .section-indicator{display:none}
+  .h-cta-ghost{margin-left:0;margin-top:0.6rem}
+  .h-role{text-align:left}
+}
+@media(max-width:580px){
+  .pgrid{grid-template-columns:1fr}
+  section{padding:4.5rem 1.4rem}
+  .h-name{font-size:2.2rem}
+  .pub-metrics,.thesis-metrics{gap:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="blob b1" id="b1"></div>
+<div class="blob b2" id="b2"></div>
+<div class="blob b3" id="b3"></div>
+<div class="scroll-progress" id="sp"></div>
+
+<div class="section-indicator" id="si">
+  <div class="sec-dot active" data-section="home" data-label="Home"></div>
+  <div class="sec-dot" data-section="research" data-label="Research"></div>
+  <div class="sec-dot" data-section="projects" data-label="Projects"></div>
+  <div class="sec-dot" data-section="education" data-label="Education"></div>
+  <div class="sec-dot" data-section="skills" data-label="Skills"></div>
+  <div class="sec-dot" data-section="awards" data-label="Awards"></div>
+  <div class="sec-dot" data-section="contact" data-label="Contact"></div>
+</div>
+
+<div id="entrance">
+  <div class="e-ring"></div><div class="e-ring"></div><div class="e-ring"></div>
+  <div class="e-inner">
+    <div class="e-name">AFIA ANJUM BORSHA</div>
+    <div class="e-sub">Applied ML Researcher · Specializing in Secure & Trustworthy AI · BRAC University</div>
+    <div class="e-line"></div>
+  </div>
+</div>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo">Afia<span>.</span></div>
+    <div class="menu-toggle" id="mt"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="nav-drawer" id="nd">
+  <a href="#home">Home</a>
+  <a href="#research">Research</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#awards">Awards</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<div id="home" style="position:relative;z-index:3">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="h-tag reveal"><span class="pdot"></span>CSE Student — BRAC University · Last Semester</div>
+      <h1 class="h-name reveal d1">AFIA ANJUM<span>BORSHA</span></h1>
+      <div class="h-role reveal d2">Applied ML Researcher | Specializing in Secure & Trustworthy AI</div>
+      <p class="h-bio reveal d3">Specializing in <strong>Building interpretable, &amp;  attack-resistant machine learning systems.</strong>. I am a published IEEE researcher, Aspire Leaders Fellow, and co-founder of Epoch One—BRAC University's AI collective. My work bridges the gap between offensive security and applied AI, ensuring models are both robust and transparent.</p>
+      <div class="reveal d4" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+        <a href="#research" class="h-cta">View Research <span style="font-size:0.7rem">↗</span></a>
+        <a href="mailto:afiaa.anjum.borsha@email.com" class="h-cta-ghost">Contact Me</a>
+      </div>
+      <div class="h-links reveal d4">
+        <a href="https://github.com/nullafia" target="_blank" class="h-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/afia-anjum-borsha" target="_blank" class="h-link">LinkedIn</a>
+        <a href="#" target="_blank" class="h-link">HackerOne</a>
+        <a href="#" target="_blank" class="h-link">Scholar</a>
+      </div>
+      <div class="stat-row reveal d4">
+        <div class="stat"><div class="n">2</div><div class="l">Publications</div></div>
+        <div class="stat"><div class="n">xAI</div><div class="l">+ Security</div></div>
+        <div class="stat"><div class="n">4.0</div><div class="l">Fairness Cert</div></div>
+      </div>
+    </div>
+    <div class="h-img-wrap reveal">
+      <div class="h-img-frame" id="imgFrame">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <img src="https://i.imgur.com/1Pt2miI.jpeg" alt="Afia Anjum Borsha" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#ede6ff,#c4b5fd)'">
+      </div>
+      <div class="h-badge"><div class="n">IEEE</div><div class="l">Published</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mqwrap">
+  <div class="mqtrack">
+    <span class="hi">Applied ML Researcher</span><span>·</span>
+    <span>BRAC University</span><span>·</span>
+    <span class="hi">Explainable AI</span><span>·</span>
+    <span>Specializing in Secure & Trustworthy AI</span><span>·</span>
+    <span class="hi">IEEE Published</span><span>·</span>
+    <span>HackerOne</span><span>·</span>
+    <span class="hi">Aspire Leaders Fellow</span><span>·</span>
+    <span>Epoch One Co-Founder</span><span>·</span>
+    <span class="hi">Dhaka, Bangladesh</span><span>·</span>
+    <span>Python · SHAP · Burp Suite</span><span>·</span>
+    <span class="hi">Applied ML Researcher</span><span>·</span>
+    <span>BRAC University</span><span>·</span>
+    <span class="hi">Explainable AI</span><span>·</span>
+    <span>Specializing in Secure & Trustworthy AI</span><span>·</span>
+    <span class="hi">IEEE Published</span><span>·</span>
+    <span>HackerOne</span><span>·</span>
+    <span class="hi">Aspire Leaders Fellow</span><span>·</span>
+    <span>Epoch One Co-Founder</span><span>·</span>
+    <span class="hi">Dhaka, Bangladesh</span><span>·</span>
+    <span>Python · SHAP · Burp Suite</span><span>·</span>
+  </div>
+</div>
+
+<!-- RESEARCH PUBLICATIONS -->
+<section id="research">
+  <div class="lbl">Academic Contributions</div>
+  <div class="stitle">Research <span class="ap">Publications</span></div>
+
+  <!-- IEEE Paper -->
+  <div class="pub-card reveal">
+    <div class="pub-venue">IEEE QPAIN 2026 — Accepted</div>
+    <div class="pub-title">Distinguishing Mainshocks from Foreshocks Using Spatiotemporal Labeling and Interpretable Ensemble Learning</div>
+    <div class="pub-desc">Co-authored a spatiotemporal earthquake mainshock detection framework using gradient boosting and Bayesian optimization. Applied SHAP-based interpretability to confirm magnitude differential as the dominant predictor. Accepted at the IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence, and Networking (QPAIN), 2026.</div>
+    <div class="pub-metrics">
+      <div class="pub-m"><div class="mv">0.97</div><div class="ml">Recall</div></div>
+      <div class="pub-m"><div class="mv">0.965</div><div class="ml">AUC Score</div></div>
+      <div class="pub-m"><div class="mv">SHAP</div><div class="ml">Interpretability</div></div>
+      <div class="pub-m"><div class="mv">IEEE</div><div class="ml">Conference</div></div>
+    </div>
+  </div>
+
+  <!-- Thesis -->
+  <div class="thesis-card reveal d1">
+    <div class="thesis-venue">Undergraduate Thesis — Working Paper</div>
+    <div class="thesis-title">SABA-Net: CPU-Efficient, Zero-Cost Mathematical Image Classification Model</div>
+    <div class="thesis-desc">A novel image classification architecture designed for extreme CPU efficiency without any zero-cost proxies. Achieves 85% faster training on CPU compared to GPU baselines while maintaining competitive accuracy (0.90 vs 0.99 GPU). Published as a working paper on Preprints.org, demonstrating viability for resource-constrained deployment environments.</div>
+    <div class="thesis-metrics">
+      <div class="thesis-m"><div class="mv">85%</div><div class="ml">Faster CPU Training</div></div>
+      <div class="thesis-m"><div class="mv">0.90</div><div class="ml">Accuracy (CPU)</div></div>
+      <div class="thesis-m"><div class="mv">Zero</div><div class="ml">Extra Cost</div></div>
+    </div>
+    <div class="plinks-row">
+      <a href="https://colab.research.google.com/drive/1tSOg-MwpXy1fgytyUmspVnVNQbIeJjGC?usp=sharing" target="_blank" class="plink plink-pink">Code (Colab) <span class="arrow">↗</span></a>
+      <a href="https://www.preprints.org/manuscript/202602.1712" target="_blank" class="plink plink-gap" style="color:#9d174d;border-color:rgba(157,23,77,0.4);background:rgba(157,23,77,0.05)">Working Paper <span class="arrow">↗</span></a>
+    </div>
+  </div>
+
+  <!-- AQI Project -->
+  <div class="aqi-card reveal d2">
+    <div class="aqi-venue">Research Project — Live Application</div>
+    <div class="aqi-title">A Data-Driven Environmental Decision Support System for Proactive AQI Forecasting Using Machine Learning and Explainable AI</div>
+    <div class="aqi-desc">End-to-end AQI forecasting system combining predictive modeling with explainable AI. Built on Decision Tree and gradient-based models trained on Winter 2024–25 data, deployed as an interactive Streamlit web application currently in active development.</div>
+    <div class="aqi-files">
+      <div class="aqi-file"><span class="aqi-file-icon">.ipynb</span><span><strong style="color:#1e1b4b">AQI Codes.ipynb</strong> — Full pipeline: modeling, evaluation, and feature analysis</span></div>
+      <div class="aqi-file"><span class="aqi-file-icon">.py</span><span><strong style="color:#1e1b4b">AQI_Forecasting_System.py</strong> — Source code for the Streamlit web application</span></div>
+      <div class="aqi-file"><span class="aqi-file-icon">.csv</span><span><strong style="color:#1e1b4b">AQI_Dataset_Winter2024-25.csv</strong> — Dataset used for predictive modeling</span></div>
+      <div class="aqi-file"><span class="aqi-file-icon">.pkl</span><span><strong style="color:#1e1b4b">AQI_Forecaster.pkl</strong> — Serialized Decision Tree model for the web app</span></div>
+    </div>
+    <div class="aqi-note">Experimental &amp; in active development — app accessible online without local setup</div>
+    <a href="https://future-aqi-forecasting-system.streamlit.app/" target="_blank" class="plink plink-teal">Live App <span class="arrow">↗</span></a>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="lbl">Selected Work</div>
+  <div class="stitle">My <span class="ap">Projects</span></div>
+  <div class="pgrid">
+    <div class="pcard reveal">
+      <div class="pbadge b-sec"><span class="bdot"></span>LLM Security</div>
+      <div class="pico" style="border-color:rgba(185,28,28,0.2);background:rgba(185,28,28,0.04)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Reflex-Guard</h3>
+      <p>Real-time LLM jailbreak detection framework designed to detect and block adversarial prompts. Engineered for high performance with just 35ms operational latency during experimental testing.</p>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">LLM APIs</span><span class="ptag">Prompt Injection</span><span class="ptag">35ms Latency</span></div>
+      <a href="#" class="plink plink-red">View Project <span class="arrow">↗</span></a>
+    </div>
+    <div class="pcard reveal d1">
+      <div class="pbadge b-ai"><span class="bdot"></span>From Scratch</div>
+      <div class="pico" style="border-color:rgba(14,116,144,0.2);background:rgba(14,116,144,0.04)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0e7490" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+      </div>
+      <h3>First-Principles ML</h3>
+      <p>Programmed core machine learning models — Random Forests and Decision Trees — entirely from scratch without high-level libraries to master their mathematical foundations and computational constraints.</p>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">NumPy</span><span class="ptag">Linear Algebra</span><span class="ptag">From Scratch</span></div>
+      <a href="https://github.com/nullafia" target="_blank" class="plink plink-teal">GitHub <span class="arrow">↗</span></a>
+    </div>
+    <div class="pcard reveal d2">
+      <div class="pbadge b-auto"><span class="bdot"></span>Automation</div>
+      <div class="pico" style="border-color:rgba(180,83,9,0.2);background:rgba(180,83,9,0.04)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>AI Business Automation</h3>
+      <p>Comprehensive business automation pipeline using n8n. Manages client interactions, automates scheduling, handles inquiries, and executes calendar integrations for commercial clients.</p>
+      <div class="ptags"><span class="ptag">n8n</span><span class="ptag">API Integrations</span><span class="ptag">Workflow Automation</span></div>
+      <a href="#" class="plink" style="color:#92400e;border-color:rgba(180,83,9,0.4);background:rgba(180,83,9,0.05)">Details <span class="arrow">↗</span></a>
+    </div>
+    <div class="pcard reveal">
+      <div class="pbadge b-sec"><span class="bdot"></span>Bug Bounty</div>
+      <div class="pico" style="border-color:rgba(185,28,28,0.2);background:rgba(185,28,28,0.04)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+      </div>
+      <h3>Vulnerability Research</h3>
+      <p>Active participant in bug bounty programs on HackerOne and web application penetration testing. Identifies structural vulnerabilities using manual testing alongside industry-standard tooling.</p>
+      <div class="ptags"><span class="ptag">Burp Suite</span><span class="ptag">Nmap</span><span class="ptag">SQLmap</span><span class="ptag">HackerOne</span></div>
+      <a href="#" target="_blank" class="plink plink-red">HackerOne Profile <span class="arrow">↗</span></a>
+    </div>
+    <div class="pcard reveal d1">
+      <div class="pbadge b-data"><span class="bdot"></span>Data Science</div>
+      <div class="pico" style="border-color:rgba(4,120,87,0.2);background:rgba(4,120,87,0.04)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>Football Analytics</h3>
+      <p>In-depth case study analyzing GPS positional data for a national team player. Visualized and interpreted PlayerLoad, heart rate recovery, and key physiological metrics to optimize athletic conditioning.</p>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">Pandas</span><span class="ptag">GPS Data</span><span class="ptag">Data Visualization</span></div>
+      <a href="https://github.com/nullafia" target="_blank" class="plink plink-green">GitHub <span class="arrow">↗</span></a>
+    </div>
+    <div class="pcard reveal d2">
+      <div class="pbadge b-pub"><span class="bdot"></span>Research</div>
+      <div class="pico" style="border-color:rgba(109,40,217,0.2);background:rgba(109,40,217,0.04)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <h3>Earthquake Detection</h3>
+      <p>Spatiotemporal mainshock/foreshock classification using interpretable ensemble learning. Achieved 0.97 recall and 0.965 AUC with SHAP-validated feature importance. Accepted at IEEE QPAIN 2026.</p>
+      <div class="ptags"><span class="ptag">Gradient Boosting</span><span class="ptag">SHAP</span><span class="ptag">Bayesian Opt</span><span class="ptag">IEEE</span></div>
+      <a href="#" class="plink">Paper <span class="arrow">↗</span></a>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="lbl">Background</div>
+  <div class="stitle">Education</div>
+  <div class="edu-list">
+    <div class="ecard reveal">
+      <div class="etag">Current · Last Semester</div>
+      <h3>BRAC University</h3>
+      <p>B.Sc. in Computer Science &amp; Engineering — Focus: Artificial Intelligence &amp; Cybersecurity</p>
+    </div>
+    <div class="ecard reveal d1">
+      <div class="etag">Certification</div>
+      <h3>Open Society University Network (OSUN)</h3>
+      <p>Certified in Algorithmic Fairness</p>
+      <div class="cert">Grade: 4.0 / Perfect Score</div>
+    </div>
+    <div class="ecard reveal d2">
+      <div class="etag">Completed · 2020</div>
+      <h3>Higher Secondary Certificate</h3>
+      <p>GPA 5.00 — Golden A+</p>
+    </div>
+    <div class="ecard reveal d3">
+      <div class="etag">Completed · 2018</div>
+      <h3>Secondary School Certificate</h3>
+      <p>GPA 5.00 — Golden A+</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="lbl">Competencies</div>
+  <div class="stitle">Skills &amp; <span class="ap">Expertise</span></div>
+  <div class="sw">
+    <div>
+      <div class="sclbl">Technical Skills</div>
+      <div class="srow reveal"><span class="slbl">Python</span><div class="sbar"><div class="sfill" data-w="0.92"></div></div><span class="spct">92%</span></div>
+      <div class="srow reveal d1"><span class="slbl">Explainable AI (SHAP/LIME)</span><div class="sbar"><div class="sfill" data-w="0.88"></div></div><span class="spct">88%</span></div>
+      <div class="srow reveal d2"><span class="slbl">Web App Pentesting</span><div class="sbar"><div class="sfill" data-w="0.82"></div></div><span class="spct">82%</span></div>
+      <div class="srow reveal"><span class="slbl">Machine Learning</span><div class="sbar"><div class="sfill" data-w="0.87"></div></div><span class="spct">87%</span></div>
+      <div class="srow reveal d1"><span class="slbl">Burp Suite / Nmap</span><div class="sbar"><div class="sfill" data-w="0.80"></div></div><span class="spct">80%</span></div>
+      <div class="srow reveal d2"><span class="slbl">Causal Inference (DoWhy)</span><div class="sbar"><div class="sfill" data-w="0.78"></div></div><span class="spct">78%</span></div>
+      <div class="srow reveal"><span class="slbl">n8n Workflow Automation</span><div class="sbar"><div class="sfill" data-w="0.83"></div></div><span class="spct">83%</span></div>
+      <div class="srow reveal d1"><span class="slbl">Data Structures &amp; Algo</span><div class="sbar"><div class="sfill" data-w="0.90"></div></div><span class="spct">90%</span></div>
+    </div>
+    <div>
+      <div class="sclbl">Research &amp; Academic Areas</div>
+      <div class="stags reveal">
+        <span class="stag">Explainable AI (xAI)</span>
+        <span class="stag">Causal Inference</span>
+        <span class="stag">Algorithmic Fairness</span>
+        <span class="stag">LLM Security</span>
+        <span class="stag">Offensive Security</span>
+        <span class="stag">Sports Analytics</span>
+        <span class="stag">Model Optimization</span>
+        <span class="stag">Gradient Boosting</span>
+        <span class="stag">Bayesian Optimization</span>
+        <span class="stag">SHAP Interpretability</span>
+        <span class="stag">Vulnerability Research</span>
+        <span class="stag">Bug Bounty</span>
+        <span class="stag">Prompt Injection</span>
+        <span class="stag">Ensemble Learning</span>
+        <span class="stag">Spatiotemporal ML</span>
+        <span class="stag">AQI Forecasting</span>
+        <span class="stag">CPU-Efficient ML</span>
+        <span class="stag">Computer Networks</span>
+        <span class="stag">Database Systems</span>
+        <span class="stag">Software Engineering</span>
+      </div>
+      <div class="sclbl" style="margin-top:2rem">Languages</div>
+      <div class="stags reveal d1">
+        <span class="stag">English — Fluent</span>
+        <span class="stag">Bengali — Native</span>
+        <span class="stag">French — Elementary</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="lbl">Recognition &amp; Leadership</div>
+  <div class="stitle">Awards <span class="ag">&amp; Roles</span></div>
+  <div class="award-list">
+    <div class="award-card reveal">
+      <div class="award-ico">🎓</div>
+      <div class="award-info">
+        <div class="award-date">Sep 2025 – Dec 2025</div>
+        <div class="award-title">Fellow — Aspire Leaders Program (Cohort 5)</div>
+        <div class="award-desc">Selected for and successfully completed the competitive global leadership program founded at Harvard Business School. One of a limited cohort chosen worldwide.</div>
+      </div>
+    </div>
+    <div class="award-card reveal d1">
+      <div class="award-ico">🚀</div>
+      <div class="award-info">
+        <div class="award-date">Late 2025 – Present</div>
+        <div class="award-title">Founding Member — Epoch One</div>
+        <div class="award-desc">Co-founded an independent, student-led AI research and development collective at BRAC University. Fostered a community focused on applied AI, resulting in published academic research and collaborative student projects.</div>
+      </div>
+    </div>
+    <div class="award-card reveal d2">
+      <div class="award-ico">⭐</div>
+      <div class="award-info">
+        <div class="award-date">Certification</div>
+        <div class="award-title">Algorithmic Fairness — Grade 4.0 (OSUN)</div>
+        <div class="award-desc">Perfect score certification in Algorithmic Fairness from the Open Society University Network, demonstrating mastery of ethical AI principles and bias mitigation.</div>
+      </div>
+    </div>
+    
+    <div class="award-card reveal d3">
+      <div class="award-ico">⭐</div>
+      <div class="award-info">
+        <div class="award-date">Certification</div>
+        <div class="award-title">Cyber Security & Ethical Hacking</div>
+        <div class="award-desc">Comprehensive training in penetration testing, network security, and ethical hacking methodologies from <strong>Creative IT Institute</strong>. Demonstrates a strong offensive security mindset crucial for building attack-resistant AI architectures.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="lbl">Get In Touch</div>
+  <div class="stitle">Contact</div>
+  <div class="cwrap">
+    <div>
+      <p style="color:#374151;margin-bottom:1.9rem;max-width:360px;font-size:0.93rem;font-weight:400;line-height:1.85">Open to research collaborations, internships, bug bounty partnerships, or a conversation about AI and security. I usually reply within 24 hours.</p>
+      <a href="mailto:afiaa.anjum.borsha@email.com" class="citem reveal">
+        <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+        <span class="ctxt">afiaa.anjum.borsha@email.com</span>
+      </a>
+      <a href="https://github.com/nullafia" target="_blank" class="citem reveal d1">
+        <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span>
+        <span class="ctxt">github.com/nullafia</span>
+      </a>
+      <div class="srow-s reveal d2">
+        <a href="https://github.com/nullafia" target="_blank" class="sbtn" title="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/afia-anjum-borsha" target="_blank" class="sbtn" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="acard reveal">
+      <div style="font-family:var(--mono);font-size:0.57rem;color:rgba(196,181,253,0.65);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:1.4rem">Current Status</div>
+      <div class="arow"><div class="adot"></div><span class="atxt">Open for research collaboration</span></div>
+      <div class="arow"><div class="adot" style="animation-delay:0.3s"></div><span class="atxt">Available for internships</span></div>
+      <div class="arow"><div class="adot" style="animation-delay:0.6s"></div><span class="atxt">Based in Dhaka, Bangladesh</span></div>
+      <div class="adiv"></div>
+      <div class="asub">Response Time</div>
+      <div class="aval">&lt; 24 hours</div>
+    </div>
+  </div>
+</section>
+
+<footer><p>© 2026 Afia Anjum Borsha &nbsp;·&nbsp; Applied ML Researcher &amp; Specializing in Secure & Trustworthy AI &nbsp;·&nbsp; BRAC University</p></footer>
+
+<script>
+const ent=document.getElementById('entrance');
+if(sessionStorage.getItem('v')){ent.style.display='none'}
+else{sessionStorage.setItem('v','1');setTimeout(()=>ent.classList.add('hide'),1900);setTimeout(()=>ent.style.display='none',2900)}
+
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+
+const mt=document.getElementById('mt'),nd=document.getElementById('nd');
+mt.addEventListener('click',()=>{mt.classList.toggle('active');nd.classList.toggle('open');document.body.style.overflow=nd.classList.contains('open')?'hidden':'';});
+document.querySelectorAll('.nav-drawer a').forEach(a=>{a.addEventListener('click',()=>{mt.classList.remove('active');nd.classList.remove('open');document.body.style.overflow='';});});
+document.addEventListener('click',e=>{if(!e.target.closest('nav')&&!e.target.closest('.nav-drawer')){mt.classList.remove('active');nd.classList.remove('open');document.body.style.overflow='';}});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}});});
+
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal,.reveal-left').forEach(el=>ro.observe(el));
+
+document.querySelectorAll('.sfill').forEach(b=>{b.style.width=(parseFloat(b.dataset.w)*100)+'%'});
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.sfill').forEach(b=>b.classList.add('go'));});},{threshold:0.2});
+document.querySelectorAll('.sw').forEach(el=>so.observe(el));
+
+const sp=document.getElementById('sp');
+window.addEventListener('scroll',()=>{const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;sp.style.width=pct+'%';},{passive:true});
+
+const sections=['home','research','projects','education','skills','awards','contact'];
+const dots=document.querySelectorAll('.sec-dot');
+dots.forEach(d=>{d.addEventListener('click',()=>{const t=document.getElementById(d.dataset.section);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+const sio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){dots.forEach(d=>d.classList.remove('active'));const active=document.querySelector(`.sec-dot[data-section="${e.target.id}"]`);if(active)active.classList.add('active');}});},{threshold:0.4});
+sections.forEach(id=>{const el=document.getElementById(id);if(el)sio.observe(el)});
+
+const b1=document.getElementById('b1'),b2=document.getElementById('b2'),b3=document.getElementById('b3');
+let ticking=false;
+window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{const y=window.scrollY;b1.style.transform=`translateY(${y*0.14}px)`;b2.style.transform=`translateY(${-y*0.09}px)`;b3.style.transform=`translateY(${y*0.06}px)`;ticking=false;});ticking=true;}},{passive:true});
+</script>
+</body>
+</html>
